@@ -1,21 +1,21 @@
-// NotificationManager.java - Código refactorizado
 public class NotificationManager {
     
-    // Instanciamos los servicios (esto es necesario para usarlos dentro de los if)
+    // Servicios privados
     private NotificationService emailService = new EmailService();
     private NotificationService smsService = new SMSService();
     private NotificationService pushService = new PushService();
     
     public void send(String type, String message, String recipient) {
         if (type.equals("email")) {
-            // Ahora delegamos en la clase especializada
+            // Clase email
             emailService.send(message, recipient);
         } else if (type.equals("sms")) {
-            // Ahora delegamos en la clase especializada
+            // Clase sms
             smsService.send(message, recipient);
         } else if (type.equals("push")) {
-            // Ahora delegamos en la clase especializada
+            // Clase push
             pushService.send(message, recipient);
         }
     }
 }
+// Cambio para forzar conflicto
